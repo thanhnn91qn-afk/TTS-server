@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+vieneu>=3.4.0
+sounddevice
+# speech-to-text: decoding and resampling the uploaded audio for TinyASR
+soundfile
+scipy

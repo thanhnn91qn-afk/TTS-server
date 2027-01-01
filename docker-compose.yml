@@ -1,0 +1,25 @@
+services:
+  tts-server:
+    build: .
+    container_name: vietnamese-tts-server
+    ports:
+      - "8000:8000"
+    environment:
+      TTS_ENGINE: vieneu
+      VIENEU_MODE: v3turbo
+      VIENEU_PRECISION: fp32
+      TTS_FALLBACK_TO_PIPER: "true"
+      HF_HOME: /hf-cache
+      VOICES_DIR: /voices
+      PIPER_EXE: /opt/piper/piper
+      PIPER_MODEL: /models/vi_VN-vais1000-medium.onnx
+      PIPER_MODEL_NAME: vi_VN-vais1000-medium
+    volumes:
+      # keep the downloaded VieNeu model and the cloned voices across rebuilds
+      - hf-cache:/hf-cache
+      - voices:/voices
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  voices:

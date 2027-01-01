@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Tải lại bằng scripts/setup_windows.ps1 và scripts/setup_tinyasr.ps1
+/hf-cache/
+/models/
+/piper/
+/tools/
+/native/*
+!/native/tinyasr.dll
+!/native/tinyasr.LICENSE
+
+# Riêng từng máy: giọng mặc định, giọng clone, file chạy
+/voices/
+/.runtime/
+/logs/
+/build/
+*.wav
+*.log
+.env
